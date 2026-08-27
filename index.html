@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nest Egg Savings Goal Jar</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-container">
+      <div>
+        <h1 class="app-title">Nest Egg</h1>
+        <p class="app-subtitle">Small deposits. Big destinations.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="btn-open-new-jar">+ New savings jar</button>
+    </div>
+  </header>
+  <main class="app-main">
+    <section class="stats-section" aria-label="Savings Summary Statistics">
+      <div class="stat-card"><span class="stat-label">Total Saved</span><span class="stat-value" id="stat-total-saved">$0.00</span></div>
+      <div class="stat-card"><span class="stat-label">Active Goals</span><span class="stat-value" id="stat-active-goals">0</span></div>
+      <div class="stat-card"><span class="stat-label">Reached Goals</span><span class="stat-value" id="stat-reached-goals">0</span></div>
+    </section>
+    <section class="jars-section">
+      <div id="jar-grid" class="jar-grid hidden"></div>
+      <div id="empty-state" class="empty-state hidden">
+        <div class="empty-icon">🫙</div>
+        <h2>No savings jars yet</h2>
+        <p>Start tracking your goals by creating your first jar!</p>
+        <button type="button" class="btn btn-primary btn-trigger-empty-jar">+ Create your first jar</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="new-jar-modal" class="modal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2>Create New Savings Jar</h2>
+        <button type="button" class="btn-close" aria-label="Close modal" data-close-modal="new-jar-modal">&times;</button>
+      </header>
+      <form id="new-jar-form" novalidate>
+        <div class="form-group">
+          <label for="jar-name">Jar Name *</label>
+          <input type="text" id="jar-name" name="name" required placeholder="e.g., Summer Vacation" aria-describedby="jar-name-error">
+          <div id="jar-name-error" class="error-msg" aria-live="polite"></div>
+        </div>
+        <div class="form-group">
+          <label for="jar-target">Target Amount ($) *</label>
+          <input type="number" id="jar-target" name="target" step="0.01" min="0.01" required placeholder="e.g., 500" aria-describedby="jar-target-error">
+          <div id="jar-target-error" class="error-msg" aria-live="polite"></div>
+        </div>
+        <div class="form-group">
+          <label for="jar-emoji">Emoji Icon</label>
+          <input type="text" id="jar-emoji" name="emoji" maxlength="4" placeholder="🫙">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="new-jar-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Create Jar</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="deposit-modal" class="modal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2 id="deposit-modal-title">Add Deposit</h2>
+        <button type="button" class="btn-close" aria-label="Close modal" data-close-modal="deposit-modal">&times;</button>
+      </header>
+      <form id="deposit-form" novalidate>
+        <input type="hidden" id="deposit-jar-id" name="jarId">
+        <div class="form-group">
+          <label for="deposit-amount">Deposit Amount ($) *</label>
+          <input type="number" id="deposit-amount" name="amount" step="0.01" min="0.01" required placeholder="e.g., 25.00" aria-describedby="deposit-amount-error">
+          <div id="deposit-amount-error" class="error-msg" aria-live="polite"></div>
+        </div>
+        <div class="form-group">
+          <label for="deposit-note">Note (Optional)</label>
+          <input type="text" id="deposit-note" name="note" placeholder="e.g., Weekly allowance">
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="deposit-modal">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Deposit</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+  <dialog id="delete-modal" class="modal">
+    <div class="modal-content">
+      <header class="modal-header">
+        <h2>Delete Savings Jar</h2>
+        <button type="button" class="btn-close" aria-label="Close modal" data-close-modal="delete-modal">&times;</button>
+      </header>
+      <div class="modal-body">
+        <p>Are you sure you want to delete <strong id="delete-jar-name">this jar</strong>? This action cannot be undone.</p>
+      </div>
+      <input type="hidden" id="delete-jar-id">
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" data-close-modal="delete-modal">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-delete-btn">Delete</button>
+      </div>
+    </div>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
